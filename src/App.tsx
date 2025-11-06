@@ -15,8 +15,8 @@ const App: FC = () => {
   ];
   return (
     <>
-      <div className="h-full bg-[url(/cover.jpg)] bg-cover">
-        <div className="container max-w-lg mx-auto h-full flex flex-col justify-between">
+      <div className="h-full bg-[url(/cover.jpg)] bg-cover flex justify-center items-center">
+        <div className="container max-w-lg mx-auto h-full flex flex-col justify-between md:h-[750px]">
           <header className="flex items-center justify-between w-full p-4">
             <div className="flex-[1_1_0] flex justify-start">
               <img className="w-8" src={AppLogo} alt="Logo" />
