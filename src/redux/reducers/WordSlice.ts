@@ -1,4 +1,5 @@
 import { createSlice, type PayloadAction } from "@reduxjs/toolkit";
+import { getDailyWord } from "../../utils/helpers.ts";
 
 type LetterStatus = "correct" | "present" | "absent" | "unused";
 
@@ -11,7 +12,7 @@ type WordState = {
   insufficientLetters: boolean;
 };
 const initialState: WordState = {
-  targetWord: "kalem",
+  targetWord: getDailyWord(),
   guessedWords: Array(6).fill(Array(5).fill("")),
   currentRow: 0,
   letterStatuses: {},
