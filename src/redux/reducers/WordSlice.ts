@@ -1,5 +1,6 @@
 import { createSlice, type PayloadAction } from "@reduxjs/toolkit";
 import { getDailyWord } from "../../utils/helpers.ts";
+import { WORDS } from "../../utils/constants.ts";
 
 type LetterStatus = "correct" | "present" | "absent" | "unused";
 
@@ -10,6 +11,7 @@ type WordState = {
   letterStatuses: Record<string, LetterStatus>;
   gameStatus: "playing" | "won" | "lost";
   insufficientLetters: boolean;
+  invalidWord: boolean;
 };
 const initialState: WordState = {
   targetWord: getDailyWord(),
@@ -18,6 +20,7 @@ const initialState: WordState = {
   letterStatuses: {},
   gameStatus: "playing",
   insufficientLetters: false,
+  invalidWord: false,
 };
 
 export const WordSlice = createSlice({
@@ -51,6 +54,11 @@ export const WordSlice = createSlice({
 
       if (guess.length < 5) {
         state.insufficientLetters = true;
+        return;
+      }
+
+      if (!WORDS.includes(guess.toLowerCase())) {
+        state.invalidWord = true;
         return;
       }
 
