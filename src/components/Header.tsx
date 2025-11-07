@@ -14,7 +14,7 @@ const Header: FC = () => {
       <div className="flex-[1_1_0] flex justify-start">
         <img className="w-8" src="./logo.png" alt="Logo" />
       </div>
-      <h1 className="uppercase text-stone-200 font-bold text-2xl text-center">
+      <h1 className="uppercase text-stone-200 font-bold text-2xl text-center select-none">
         wordle
       </h1>
       <div className="flex-[1_1_0] flex justify-end gap-2 text-stone-300">
