@@ -8,6 +8,7 @@ type WordState = {
   currentRow: number;
   letterStatuses: Record<string, LetterStatus>;
   gameStatus: "playing" | "won" | "lost";
+  insufficientLetters: boolean;
 };
 const initialState: WordState = {
   targetWord: "kalem",
@@ -15,6 +16,7 @@ const initialState: WordState = {
   currentRow: 0,
   letterStatuses: {},
   gameStatus: "playing",
+  insufficientLetters: false,
 };
 
 export const WordSlice = createSlice({
@@ -46,7 +48,10 @@ export const WordSlice = createSlice({
       const guess = state.guessedWords[row].join("").toUpperCase();
       const target = state.targetWord.toUpperCase();
 
-      if (guess.length < 5) return;
+      if (guess.length < 5) {
+        state.insufficientLetters = true;
+        return;
+      }
 
       // 🎨 Her harf için durum hesapla
       guess.split("").forEach((letter, index) => {
@@ -78,9 +83,16 @@ export const WordSlice = createSlice({
         state.currentRow++;
       }
     },
+    resetInsufficientLetters: (state) => {
+      state.insufficientLetters = false;
+    },
   },
 });
 
-export const { updateGuessedWords, removeLastLetter, submitGuess } =
-  WordSlice.actions;
+export const {
+  updateGuessedWords,
+  removeLastLetter,
+  submitGuess,
+  resetInsufficientLetters,
+} = WordSlice.actions;
 export default WordSlice.reducer;

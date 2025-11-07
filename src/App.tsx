@@ -1,8 +1,9 @@
 import Header from "@components/Header";
-import type { FC } from "react";
+import { type FC } from "react";
 import GameBoard from "@components/GameBoard.tsx";
 import KeyBoard from "@components/KeyBoard.tsx";
 import Modal from "@components/Modal";
+import { ToastContainer } from "react-toastify";
 
 const App: FC = () => {
   return (
@@ -13,6 +14,7 @@ const App: FC = () => {
           <GameBoard />
           <KeyBoard />
           <Modal />
+          <ToastContainer limit={1} />
         </div>
       </div>
     </>
