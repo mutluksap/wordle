@@ -1,4 +1,3 @@
-import AppLogo from "../assets/logo.png";
 import {
   RiBarChartFill,
   RiInformation2Fill,
@@ -10,7 +9,7 @@ const Header: FC = () => {
   return (
     <header className="flex items-center justify-between w-full p-4">
       <div className="flex-[1_1_0] flex justify-start">
-        <img className="w-8" src={AppLogo} alt="Logo" />
+        <img className="w-8" src="./logo.png" alt="Logo" />
       </div>
       <h1 className="uppercase text-stone-200 font-bold text-2xl text-center">
         wordle

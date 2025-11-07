@@ -6,7 +6,7 @@ const App: FC = () => {
   return (
     <>
       <div className="h-full bg-[url(/cover.jpg)] bg-cover flex justify-center items-center">
-        <div className="container max-w-lg mx-auto h-full flex flex-col justify-between md:h-[750px]">
+        <div className="container max-w-lg mx-auto h-full flex flex-col justify-between ">
           <Header />
           <main className="flex items-center justify-center flex-col">
             <div className="flex flex-col gap-2">
