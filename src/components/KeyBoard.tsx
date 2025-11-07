@@ -38,7 +38,7 @@ const KeyBoard: FC = () => {
                           flex-1 basis-0 transition select-none
 `,
                   {
-                    "flex-[1.5]": key === "enter" || key === "del",
+                    "flex-[2]": key === "enter" || key === "del",
                     "bg-gray-700":
                       letterStatuses[key.toUpperCase()] === "absent",
                     "bg-yellow-600":
