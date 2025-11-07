@@ -19,7 +19,7 @@ const InfoModal: FC = () => {
           <RiCloseCircleFill size={30} />
         </button>
       </div>
-      <div className="text-white max-w-sm mx-auto">
+      <div className="text-white max-w-sm mx-auto px-4">
         <p className="text-sm my-2">
           <b>WORDLE'i 6</b> denemede bulun.
         </p>
