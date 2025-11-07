@@ -1,5 +1,5 @@
 import type { FC } from "react";
-import { RiCloseCircleFill } from "react-icons/ri";
+import { RiCloseCircleFill, RiExternalLinkLine } from "react-icons/ri";
 import { useAppDispatch } from "../../hooks";
 import { modalUpdate } from "../../redux/reducers/ModalSlice.ts";
 
@@ -28,12 +28,13 @@ const SettingsModal: FC = () => {
           </label>
         </div>
         <div className="py-4 flex justify-between items-center">
-          <p className="text-xl font-medium">Bize Ulaşın</p>
+          <p className="text-xl font-medium">Bana Ulaşın</p>
           <a
             target="_blank"
             href="https://mutlukasap.dev"
-            className="underline"
+            className="underline font-medium flex gap-2 items-center"
           >
+            <RiExternalLinkLine />
             mutlukasap.dev
           </a>
         </div>

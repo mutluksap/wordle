@@ -1,8 +1,8 @@
+import Header from "@components/Header";
 import type { FC } from "react";
-import Header from "@components/Header.tsx";
+import GameBoard from "@components/GameBoard.tsx";
 import KeyBoard from "@components/KeyBoard.tsx";
 import Modal from "@components/Modal";
-import GameBoard from "@components/GameBoard.tsx";
 
 const App: FC = () => {
   return (
