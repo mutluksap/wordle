@@ -1,23 +1,18 @@
 import { WORDS } from "./constants.ts";
 
-export const getDailyWord = () => {
-  const LS_WORD_KEY = "dailyWord";
-  const LS_TIME_KEY = "dailyWordTime";
+const getTodayString = () => new Date().toISOString().split("T")[0];
 
-  const now = new Date().getTime();
-  const storedWord = localStorage.getItem(LS_WORD_KEY);
-  const storedTime = localStorage.getItem(LS_TIME_KEY);
-
-  if (
-    !storedWord ||
-    !storedTime ||
-    now - parseInt(storedTime) > 24 * 60 * 60 * 1000
-  ) {
-    const randomWord = WORDS[Math.floor(Math.random() * WORDS.length)];
-    localStorage.setItem(LS_WORD_KEY, randomWord);
-    localStorage.setItem(LS_TIME_KEY, now.toString());
-    return randomWord;
+const hashCode = (str: string) => {
+  let hash = 0;
+  for (let i = 0; i < str.length; i++) {
+    hash = (hash << 5) - hash + str.charCodeAt(i);
+    hash |= 0;
   }
+  return Math.abs(hash);
+};
 
-  return storedWord;
+export const getDailyWord = () => {
+  const today = getTodayString();
+  const index = hashCode(today) % WORDS.length;
+  return WORDS[index];
 };
