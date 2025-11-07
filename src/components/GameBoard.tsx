@@ -12,6 +12,13 @@ const GameBoard: FC = () => {
   );
   const { targetWord, currentRow } = useAppSelector((state) => state.word);
 
+  const statusClass = {
+    absent: "bg-gray-700 border-gray-700",
+    present: "bg-yellow-600 border-yellow-600",
+    correct: "bg-green-700 border-green-700",
+    unused: "border-zinc-500",
+  };
+
   useEffect(() => {
     if (insufficientLetters) {
       toast.warn("Yeterli harf yok!");
@@ -48,12 +55,7 @@ const GameBoard: FC = () => {
                   className={classNames(
                     `border-2 text-white w-14 h-14 md:w-16 md:h-16 flex items-center justify-center uppercase font-bold text-3xl select-none`,
                     animationClass,
-                    {
-                      "bg-gray-700 border-gray-700": status === "absent",
-                      "bg-yellow-600 border-yellow-600": status === "present",
-                      "bg-green-700 border-green-700": status === "correct",
-                      "border-zinc-500": status === "unused",
-                    },
+                    statusClass[status],
                   )}
                   style={{ animationDelay: `${j * 0.2}s` }}
                 >

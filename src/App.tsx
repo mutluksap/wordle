@@ -16,7 +16,7 @@ const App: FC = () => {
           <Modal />
         </div>
       </div>
-      <ToastContainer limit={1} />
+      <ToastContainer limit={1} autoClose={2000} />
     </>
   );
 };
