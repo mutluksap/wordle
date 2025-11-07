@@ -1,6 +1,7 @@
 import type { FC } from "react";
 import Header from "@components/Header.tsx";
 import KeyBoard from "@components/KeyBoard.tsx";
+import Modal from "@components/Modal";
 
 const App: FC = () => {
   return (
@@ -48,6 +49,7 @@ const App: FC = () => {
             </div>
           </main>
           <KeyBoard />
+          <Modal />
         </div>
       </div>
     </>

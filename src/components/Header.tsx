@@ -4,8 +4,11 @@ import {
   RiSettings4Fill,
 } from "react-icons/ri";
 import type { FC } from "react";
+import { useAppDispatch } from "../hooks";
+import { modalUpdate } from "../redux/reducers/ModalSlice.ts";
 
 const Header: FC = () => {
+  const dispatch = useAppDispatch();
   return (
     <header className="flex items-center justify-between w-full p-4">
       <div className="flex-[1_1_0] flex justify-start">
@@ -15,13 +18,22 @@ const Header: FC = () => {
         wordle
       </h1>
       <div className="flex-[1_1_0] flex justify-end gap-2 text-stone-300">
-        <button className="cursor-pointer">
+        <button
+          onClick={() => dispatch(modalUpdate({ infoModal: true }))}
+          className="cursor-pointer"
+        >
           <RiInformation2Fill size={20} />
         </button>
-        <button className="cursor-pointer">
+        <button
+          onClick={() => dispatch(modalUpdate({ statsModal: true }))}
+          className="cursor-pointer"
+        >
           <RiBarChartFill size={20} />
         </button>
-        <button className="cursor-pointer">
+        <button
+          onClick={() => dispatch(modalUpdate({ settingsModal: true }))}
+          className="cursor-pointer"
+        >
           <RiSettings4Fill size={20} />
         </button>
       </div>

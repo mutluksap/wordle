@@ -15,11 +15,8 @@ export const ModalSlice = createSlice({
   name: "modal",
   initialState,
   reducers: {
-    modalUpdate: (
-      state,
-      action: PayloadAction<{ name: keyof ModalState; value: boolean }>,
-    ) => {
-      state[action.payload.name] = action.payload.value;
+    modalUpdate: (state, action: PayloadAction<Partial<ModalState>>) => {
+      Object.assign(state, action.payload);
     },
   },
 });
