@@ -14,9 +14,9 @@ const App: FC = () => {
           <GameBoard />
           <KeyBoard />
           <Modal />
-          <ToastContainer limit={1} />
         </div>
       </div>
+      <ToastContainer limit={1} />
     </>
   );
 };
