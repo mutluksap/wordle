@@ -35,7 +35,8 @@ const KeyBoard: FC = () => {
                 className={classNames(
                   `uppercase  text-neutral-100 font-bold rounded  cursor-pointer
                           flex items-center justify-center py-3 sm:py-4
-                          flex-1 basis-0  transition`,
+                          flex-1 basis-0 transition select-none
+`,
                   {
                     "flex-[1.5]": key === "enter" || key === "del",
                     "bg-gray-700":
