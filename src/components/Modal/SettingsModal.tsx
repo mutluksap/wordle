@@ -19,7 +19,7 @@ const SettingsModal: FC = () => {
           <RiCloseCircleFill size={30} />
         </button>
       </div>
-      <div className="text-white max-w-sm mx-auto">
+      <div className="text-white max-w-sm mx-auto px-4">
         <div className="py-4 border-b border-b-neutral-600 flex justify-between items-center">
           <p className="text-xl font-medium">Koyu Tema</p>
           <label className="inline-flex items-center cursor-pointer">
