@@ -9,7 +9,7 @@ const InfoModal: FC = () => {
     <div className="fixed top-0 left-0 bg-black w-full h-full">
       <div className="flex items-center p-4">
         <div className="flex-1" />
-        <div className="flex-1 text-center uppercase text-white font-bold">
+        <div className="flex-1 text-center uppercase text-white font-bold whitespace-nowrap">
           nasıl oynanır
         </div>
         <button
