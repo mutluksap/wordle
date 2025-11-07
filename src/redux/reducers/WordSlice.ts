@@ -43,11 +43,34 @@ export const WordSlice = createSlice({
 
     submitGuess: (state) => {
       const row = state.currentRow;
-      const guess = state.guessedWords[row].join("");
+      const guess = state.guessedWords[row].join("").toUpperCase();
+      const target = state.targetWord.toUpperCase();
 
       if (guess.length < 5) return;
 
-      if (guess === state.targetWord) {
+      // 🎨 Her harf için durum hesapla
+      guess.split("").forEach((letter, index) => {
+        const upperLetter = letter.toUpperCase();
+
+        // Eğer kelimede yoksa
+        if (!target.includes(upperLetter)) {
+          state.letterStatuses[upperLetter] = "absent";
+        }
+        // Eğer doğru yerdeyse
+        else if (target[index] === upperLetter) {
+          state.letterStatuses[upperLetter] = "correct";
+        }
+        // Kelimede var ama yanlış yerdeyse
+        else {
+          // Daha önce correct olarak işaretlenmemişse sarı yap
+          if (state.letterStatuses[upperLetter] !== "correct") {
+            state.letterStatuses[upperLetter] = "present";
+          }
+        }
+      });
+
+      // 🏆 Oyun sonucu kontrolü
+      if (guess === target) {
         state.gameStatus = "won";
       } else if (row === 5) {
         state.gameStatus = "lost";

@@ -33,7 +33,7 @@ const InfoModal: FC = () => {
         </p>
         <p className="text-sm my-3 pb-2 font-bold">Örnekler</p>
         <div className="flex gap-1">
-          <p className="border-2 border-neutral-500 uppercase text-3xl w-10 h-10 flex items-center justify-center font-black bg-green-600">
+          <p className="border-2 border-green-700 uppercase text-3xl w-10 h-10 flex items-center justify-center font-black bg-green-700">
             A
           </p>
           <p className="border-2 border-neutral-500 uppercase text-3xl w-10 h-10 flex items-center justify-center font-black">
@@ -56,7 +56,7 @@ const InfoModal: FC = () => {
           <p className="border-2 border-neutral-500 uppercase text-3xl w-10 h-10 flex items-center justify-center font-black">
             G
           </p>
-          <p className="border-2 border-neutral-500 uppercase text-3xl w-10 h-10 flex items-center justify-center font-black bg-amber-300">
+          <p className="border-2 border-yellow-600 uppercase text-3xl w-10 h-10 flex items-center justify-center font-black bg-yellow-600">
             İ
           </p>
           <p className="border-2 border-neutral-500 uppercase text-3xl w-10 h-10 flex items-center justify-center font-black">
@@ -85,7 +85,7 @@ const InfoModal: FC = () => {
           <p className="border-2 border-neutral-500 uppercase text-3xl w-10 h-10 flex items-center justify-center font-black">
             E
           </p>
-          <p className="border-2 border-neutral-500 uppercase text-3xl w-10 h-10 flex items-center justify-center font-black bg-stone-600">
+          <p className="border-2 border-zinc-500 uppercase text-3xl w-10 h-10 flex items-center justify-center font-black bg-zinc-500">
             Z
           </p>
         </div>

@@ -1,7 +1,7 @@
 import type { FC } from "react";
 import classNames from "classnames";
 import { KEYBOARD_ROWS } from "../utils/constants.ts";
-import { useAppDispatch } from "../hooks";
+import { useAppDispatch, useAppSelector } from "../hooks";
 import {
   removeLastLetter,
   submitGuess,
@@ -14,34 +14,45 @@ const KeyBoard: FC = () => {
     dispatch(updateGuessedWords(key));
   };
 
+  const letterStatuses = useAppSelector((state) => state.word.letterStatuses);
   return (
     <footer className="flex flex-col gap-2 w-full p-2">
       {KEYBOARD_ROWS.map((row, i) => (
         <div key={i} className="flex gap-1 justify-center w-full">
-          {row.map((key) => (
-            <button
-              onClick={() => {
-                if (key === "del") {
-                  dispatch(removeLastLetter());
-                } else if (key === "enter") {
-                  dispatch(submitGuess());
-                } else {
-                  handleKeyClick(key);
-                }
-              }}
-              key={key}
-              className={classNames(
-                `uppercase bg-zinc-500 text-neutral-100 font-bold rounded  cursor-pointer
+          {row.map((key) => {
+            return (
+              <button
+                onClick={() => {
+                  if (key === "del") {
+                    dispatch(removeLastLetter());
+                  } else if (key === "enter") {
+                    dispatch(submitGuess());
+                  } else {
+                    handleKeyClick(key);
+                  }
+                }}
+                key={key}
+                className={classNames(
+                  `uppercase  text-neutral-100 font-bold rounded  cursor-pointer
                           flex items-center justify-center py-3 sm:py-4
-                          flex-1 basis-0 hover:bg-zinc-600 active:bg-zinc-700 transition`,
-                {
-                  "flex-[1.5]": key === "enter" || key === "del",
-                },
-              )}
-            >
-              {key}
-            </button>
-          ))}
+                          flex-1 basis-0  transition`,
+                  {
+                    "flex-[1.5]": key === "enter" || key === "del",
+                    "bg-gray-700":
+                      letterStatuses[key.toUpperCase()] === "absent",
+                    "bg-yellow-600":
+                      letterStatuses[key.toUpperCase()] === "present",
+                    "bg-green-700":
+                      letterStatuses[key.toUpperCase()] === "correct",
+                    "bg-zinc-500 hover:bg-zinc-600 active:bg-zinc-700":
+                      !letterStatuses[key.toUpperCase()],
+                  },
+                )}
+              >
+                {key}
+              </button>
+            );
+          })}
         </div>
       ))}
     </footer>
