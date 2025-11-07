@@ -46,7 +46,7 @@ const GameBoard: FC = () => {
                 <p
                   key={j}
                   className={classNames(
-                    `border-2 text-white w-12 h-12 md:w-14 md:h-14 flex items-center justify-center uppercase font-bold text-3xl select-none`,
+                    `border-2 text-white w-14 h-14 md:w-16 md:h-16 flex items-center justify-center uppercase font-bold text-3xl select-none`,
                     animationClass,
                     {
                       "bg-gray-700 border-gray-700": status === "absent",
