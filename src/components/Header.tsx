@@ -25,7 +25,7 @@ const Header: FC = () => {
           <RiInformation2Fill size={20} />
         </button>
         <button
-          onClick={() => dispatch(modalUpdate({ statsModal: true }))}
+          //onClick={() => dispatch(modalUpdate({ statsModal: true }))}
           className="cursor-pointer"
         >
           <RiBarChartFill size={20} />
