@@ -10,8 +10,10 @@ type WordState = {
   currentRow: number;
   letterStatuses: Record<string, LetterStatus>;
   gameStatus: "playing" | "won" | "lost";
-  insufficientLetters: boolean;
-  invalidWord: boolean;
+  errors: {
+    insufficientLetters: boolean;
+    invalidWord: boolean;
+  };
 };
 const initialState: WordState = {
   targetWord: getDailyWord(),
@@ -19,8 +21,10 @@ const initialState: WordState = {
   currentRow: 0,
   letterStatuses: {},
   gameStatus: "playing",
-  insufficientLetters: false,
-  invalidWord: false,
+  errors: {
+    insufficientLetters: false,
+    invalidWord: false,
+  },
 };
 
 export const WordSlice = createSlice({
@@ -53,12 +57,12 @@ export const WordSlice = createSlice({
       const target = state.targetWord.toUpperCase();
 
       if (guess.length < 5) {
-        state.insufficientLetters = true;
+        state.errors.insufficientLetters = true;
         return;
       }
 
       if (!WORDS.includes(guess.toLowerCase())) {
-        state.invalidWord = true;
+        state.errors.invalidWord = true;
         return;
       }
 
@@ -92,8 +96,11 @@ export const WordSlice = createSlice({
         state.currentRow++;
       }
     },
-    resetInsufficientLetters: (state) => {
-      state.insufficientLetters = false;
+    resetErrors: (state) => {
+      state.errors = {
+        insufficientLetters: false,
+        invalidWord: false,
+      };
     },
   },
 });
@@ -102,6 +109,6 @@ export const {
   updateGuessedWords,
   removeLastLetter,
   submitGuess,
-  resetInsufficientLetters,
+  resetErrors,
 } = WordSlice.actions;
 export default WordSlice.reducer;

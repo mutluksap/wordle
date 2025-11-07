@@ -2,20 +2,26 @@ import { useAppDispatch, useAppSelector } from "../hooks";
 import { type FC, useEffect } from "react";
 import classNames from "classnames";
 import { toast } from "react-toastify";
-import { resetInsufficientLetters } from "../redux/reducers/WordSlice.ts";
+import { resetErrors } from "../redux/reducers/WordSlice.ts";
 
 const GameBoard: FC = () => {
   const dispatch = useAppDispatch();
   const { guessedWords } = useAppSelector((state) => state.word);
-  const { insufficientLetters } = useAppSelector((state) => state.word);
+  const { insufficientLetters, invalidWord } = useAppSelector(
+    (state) => state.word.errors,
+  );
   const { targetWord, currentRow } = useAppSelector((state) => state.word);
 
   useEffect(() => {
     if (insufficientLetters) {
       toast.warn("Yeterli harf yok!");
-      dispatch(resetInsufficientLetters());
+      dispatch(resetErrors());
     }
-  }, [insufficientLetters]);
+    if (invalidWord) {
+      toast.warn("Geçerli harf girin!");
+      dispatch(resetErrors());
+    }
+  }, [insufficientLetters, invalidWord]);
 
   return (
     <main className="flex items-center justify-center flex-col">
