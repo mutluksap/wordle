@@ -6,7 +6,7 @@ import { resetErrors } from "../redux/reducers/WordSlice.ts";
 
 const GameBoard: FC = () => {
   const dispatch = useAppDispatch();
-  const { guessedWords } = useAppSelector((state) => state.word);
+  const { guessedWords, gameStatus } = useAppSelector((state) => state.word);
   const { insufficientLetters, invalidWord } = useAppSelector(
     (state) => state.word.errors,
   );
@@ -41,7 +41,10 @@ const GameBoard: FC = () => {
 
               let status: "correct" | "present" | "absent" | "unused" =
                 "unused";
-              if (i < currentRow) {
+              if (
+                i < currentRow ||
+                (i === currentRow && gameStatus !== "playing")
+              ) {
                 if (target[j] === upperLetter) status = "correct";
                 else if (target.includes(upperLetter)) status = "present";
                 else status = "absent";
