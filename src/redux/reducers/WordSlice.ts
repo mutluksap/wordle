@@ -61,7 +61,7 @@ export const WordSlice = createSlice({
         return;
       }
 
-      if (!WORDS.includes(guess.toLowerCase())) {
+      if (!WORDS.includes(state.guessedWords[row].join(""))) {
         state.errors.invalidWord = true;
         return;
       }
