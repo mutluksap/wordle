@@ -30,8 +30,7 @@ const GameBoard: FC = () => {
                       "bg-gray-700 border-gray-700": status === "absent",
                       "bg-yellow-600 border-yellow-600": status === "present",
                       "bg-green-700 border-green-700": status === "correct",
-                      "border-zinc-500 hover:bg-zinc-600 active:bg-zinc-700":
-                        status === "unused",
+                      "border-zinc-500": status === "unused",
                     },
                   )}
                 >
