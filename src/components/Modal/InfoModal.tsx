@@ -14,7 +14,7 @@ const InfoModal: FC = () => {
         </div>
         <button
           onClick={() => dispatch(modalUpdate({ infoModal: false }))}
-          className="flex-1 flex justify-end text-stone-300 cursor-pointer"
+          className="flex-1 flex justify-end text-zinc-800 dark:text-stone-300 cursor-pointer"
         >
           <RiCloseCircleFill size={30} />
         </button>
@@ -33,19 +33,19 @@ const InfoModal: FC = () => {
         </p>
         <p className="text-sm my-3 pb-2 font-bold">Örnekler</p>
         <div className="flex gap-1">
-          <p className="border-2 border-green-700 uppercase text-3xl w-10 h-10 flex items-center justify-center font-black bg-green-700">
+          <p className="border-2 text-white border-green-700 uppercase text-3xl w-10 h-10 flex items-center justify-center font-black bg-green-700">
             A
           </p>
-          <p className="border-2 border-neutral-500 uppercase text-3xl w-10 h-10 flex items-center justify-center font-black">
+          <p className="border-2 dark:text-white text-zinc-800 border-zinc-800 dark:border-neutral-500 uppercase text-3xl w-10 h-10 flex items-center justify-center font-black">
             B
           </p>
-          <p className="border-2 border-neutral-500 uppercase text-3xl w-10 h-10 flex items-center justify-center font-black">
+          <p className="border-2 dark:text-white text-zinc-800 border-zinc-800 dark:border-neutral-500 uppercase text-3xl w-10 h-10 flex items-center justify-center font-black">
             O
           </p>
-          <p className="border-2 border-neutral-500 uppercase text-3xl w-10 h-10 flex items-center justify-center font-black">
+          <p className="border-2 dark:text-white text-zinc-800 border-zinc-800 dark:border-neutral-500 uppercase text-3xl w-10 h-10 flex items-center justify-center font-black">
             N
           </p>
-          <p className="border-2 border-neutral-500 uppercase text-3xl w-10 h-10 flex items-center justify-center font-black">
+          <p className="border-2 dark:text-white text-zinc-800 border-zinc-800 dark:border-neutral-500 uppercase text-3xl w-10 h-10 flex items-center justify-center font-black">
             E
           </p>
         </div>
@@ -53,19 +53,19 @@ const InfoModal: FC = () => {
           <b>A</b> harfi kelimede var ve doğru yerde.
         </p>
         <div className="flex gap-1">
-          <p className="border-2 border-neutral-500 uppercase text-3xl w-10 h-10 flex items-center justify-center font-black">
+          <p className="border-2 dark:text-white text-zinc-800 border-zinc-800 dark:border-neutral-500 uppercase text-3xl w-10 h-10 flex items-center justify-center font-black">
             G
           </p>
-          <p className="border-2 border-yellow-600 uppercase text-3xl w-10 h-10 flex items-center justify-center font-black bg-yellow-600">
+          <p className="border-2 text-white border-yellow-600 uppercase text-3xl w-10 h-10 flex items-center justify-center font-black bg-yellow-600">
             İ
           </p>
-          <p className="border-2 border-neutral-500 uppercase text-3xl w-10 h-10 flex items-center justify-center font-black">
+          <p className="border-2 dark:text-white text-zinc-800 border-zinc-800 dark:border-neutral-500 uppercase text-3xl w-10 h-10 flex items-center justify-center font-black">
             Z
           </p>
-          <p className="border-2 border-neutral-500 uppercase text-3xl w-10 h-10 flex items-center justify-center font-black">
+          <p className="border-2 dark:text-white text-zinc-800 border-zinc-800 dark:border-neutral-500 uppercase text-3xl w-10 h-10 flex items-center justify-center font-black">
             E
           </p>
-          <p className="border-2 border-neutral-500 uppercase text-3xl w-10 h-10 flex items-center justify-center font-black">
+          <p className="border-2 dark:text-white text-zinc-800 border-zinc-800 dark:border-neutral-500 uppercase text-3xl w-10 h-10 flex items-center justify-center font-black">
             M
           </p>
         </div>
@@ -73,19 +73,19 @@ const InfoModal: FC = () => {
           <b>İ</b> harfi kelimede var fakat yanlış yerde.
         </p>
         <div className="flex gap-1">
-          <p className="border-2 border-neutral-500 uppercase text-3xl w-10 h-10 flex items-center justify-center font-black">
+          <p className="border-2 dark:text-white text-zinc-800 border-zinc-800 dark:border-neutral-500 uppercase text-3xl w-10 h-10 flex items-center justify-center font-black">
             F
           </p>
-          <p className="border-2 border-neutral-500 uppercase text-3xl w-10 h-10 flex items-center justify-center font-black">
+          <p className="border-2 dark:text-white text-zinc-800 border-zinc-800 dark:border-neutral-500 uppercase text-3xl w-10 h-10 flex items-center justify-center font-black">
             A
           </p>
-          <p className="border-2 border-neutral-500 uppercase text-3xl w-10 h-10 flex items-center justify-center font-black">
+          <p className="border-2 dark:text-white text-zinc-800 border-zinc-800 dark:border-neutral-500 uppercase text-3xl w-10 h-10 flex items-center justify-center font-black">
             L
           </p>
-          <p className="border-2 border-neutral-500 uppercase text-3xl w-10 h-10 flex items-center justify-center font-black">
+          <p className="border-2 dark:text-white text-zinc-800 border-zinc-800 dark:border-neutral-500 uppercase text-3xl w-10 h-10 flex items-center justify-center font-black">
             E
           </p>
-          <p className="border-2 border-zinc-500 uppercase text-3xl w-10 h-10 flex items-center justify-center font-black bg-zinc-500">
+          <p className="border-2 text-white border-zinc-600 bg-zinc-600 dark:border-gray-700 dark:bg-gray-700 uppercase text-3xl w-10 h-10 flex items-center justify-center font-black ">
             Z
           </p>
         </div>

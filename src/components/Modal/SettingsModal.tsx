@@ -17,7 +17,7 @@ const SettingsModal: FC = () => {
         </div>
         <button
           onClick={() => dispatch(modalUpdate({ settingsModal: false }))}
-          className="flex-1 flex justify-end text-stone-300 cursor-pointer"
+          className="flex-1 flex justify-end text-zinc-800 dark:text-stone-300 cursor-pointer"
         >
           <RiCloseCircleFill size={30} />
         </button>
@@ -34,7 +34,7 @@ const SettingsModal: FC = () => {
                 className="sr-only peer"
               />
               <div
-                className="relative w-11 h-6 bg-gray-200 rounded-full
+                className="relative w-11 h-6 bg-gray-300 rounded-full
   peer dark:bg-gray-700
   peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full
   peer-checked:after:border-white
