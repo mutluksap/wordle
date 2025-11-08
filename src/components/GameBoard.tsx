@@ -32,9 +32,9 @@ const GameBoard: FC = () => {
 
   return (
     <main className="flex items-center justify-center flex-col">
-      <div className="flex flex-col gap-2">
+      <div className="flex flex-col gap-1">
         {guessedWords.map((row, i) => (
-          <div key={i} className="flex gap-3">
+          <div key={i} className="flex gap-1">
             {row.map((letter, j) => {
               const target = targetWord.toUpperCase();
               const upperLetter = letter.toUpperCase();
@@ -56,7 +56,7 @@ const GameBoard: FC = () => {
                 <p
                   key={j}
                   className={classNames(
-                    `border-2 text-white w-14 h-14 md:w-16 md:h-16 flex items-center justify-center uppercase font-bold text-3xl select-none`,
+                    `border-2 text-white w-12 h-12 md:w-16 md:h-16 flex items-center justify-center uppercase font-bold text-3xl select-none`,
                     animationClass,
                     statusClass[status],
                   )}
