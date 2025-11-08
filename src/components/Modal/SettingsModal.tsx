@@ -1,10 +1,13 @@
 import type { FC } from "react";
 import { RiCloseCircleFill, RiExternalLinkLine } from "react-icons/ri";
-import { useAppDispatch } from "../../hooks";
+import { useAppDispatch, useAppSelector } from "../../hooks";
 import { modalUpdate } from "../../redux/reducers/ModalSlice.ts";
+import { toggleDarkMode } from "../../redux/reducers/SettingsSlice.ts";
 
 const SettingsModal: FC = () => {
   const dispatch = useAppDispatch();
+  const { darkMode } = useAppSelector((state) => state.settings);
+
   return (
     <div className="fixed top-0 left-0 bg-black w-full h-full flex flex-col items-center">
       <div className="flex items-center p-4 w-full">
@@ -24,7 +27,12 @@ const SettingsModal: FC = () => {
           <div className="py-4 border-b border-b-neutral-600 flex justify-between items-center">
             <p className="text-xl font-medium">Koyu Tema</p>
             <label className="inline-flex items-center cursor-pointer">
-              <input type="checkbox" className="sr-only peer" />
+              <input
+                onChange={() => dispatch(toggleDarkMode())}
+                type="checkbox"
+                checked={darkMode}
+                className="sr-only peer"
+              />
               <div
                 className="relative w-11 h-6 bg-gray-200 rounded-full
   peer dark:bg-gray-700
