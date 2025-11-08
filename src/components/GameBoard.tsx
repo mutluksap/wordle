@@ -1,20 +1,24 @@
 import { useAppDispatch, useAppSelector } from "../hooks";
-import { type FC, useEffect } from "react";
+import { type FC, useEffect, useState } from "react";
 import classNames from "classnames";
 import { toast } from "react-toastify";
 import { resetErrors } from "../redux/reducers/WordSlice.ts";
 
 const GameBoard: FC = () => {
   const dispatch = useAppDispatch();
-  const { guessedWords, gameStatus } = useAppSelector((state) => state.word);
+  const { guessedWords, targetWord, currentRow } = useAppSelector(
+    (state) => state.word,
+  );
   const { insufficientLetters, invalidWord } = useAppSelector(
     (state) => state.word.errors,
   );
-  const { targetWord, currentRow } = useAppSelector((state) => state.word);
+
+  const [revealedLetters, setRevealedLetters] = useState<
+    Record<number, boolean[]>
+  >({});
 
   const statusClass = {
-    absent:
-      "bg-zinc-600 border-zinc-600 dark:bg-gray-700 dark:border-gray-700 text-white",
+    absent: "bg-zinc-600 border-zinc-600 text-white",
     present: "bg-yellow-600 border-yellow-600 text-white",
     correct: "bg-green-700 border-green-700 text-white",
     unused: "border-zinc-800 dark:border-zinc-500",
@@ -31,6 +35,23 @@ const GameBoard: FC = () => {
     }
   }, [insufficientLetters, invalidWord]);
 
+  useEffect(() => {
+    if (currentRow > 0) {
+      const prevRow = currentRow - 1;
+      const letters = guessedWords[prevRow];
+      if (!letters.length) return;
+
+      letters.forEach((_, j) => {
+        setTimeout(() => {
+          setRevealedLetters((prev) => ({
+            ...prev,
+            [prevRow]: [...(prev[prevRow] || []), j],
+          }));
+        }, j * 300);
+      });
+    }
+  }, [currentRow]);
+
   return (
     <main className="flex items-center justify-center flex-col">
       <div className="flex flex-col gap-1">
@@ -42,22 +63,20 @@ const GameBoard: FC = () => {
 
               let status: "correct" | "present" | "absent" | "unused" =
                 "unused";
-              if (
-                i < currentRow ||
-                (i === currentRow && gameStatus !== "playing")
-              ) {
+
+              if (revealedLetters[i]?.includes(j)) {
                 if (target[j] === upperLetter) status = "correct";
                 else if (target.includes(upperLetter)) status = "present";
                 else status = "absent";
               }
 
-              const animationClass = i === currentRow - 1 ? "flip" : "";
+              const animationClass = i === currentRow - 1 ? "flip" : ""; // CSS animasyonu
 
               return (
                 <p
                   key={j}
                   className={classNames(
-                    `border-2 dark:text-white w-14 h-14 md:w-16 md:h-16 flex items-center justify-center uppercase font-bold text-3xl select-none`,
+                    `border-2 dark:text-white w-14 h-14 md:w-16 md:h-16 flex items-center justify-center uppercase font-bold text-3xl select-none transition-colors duration-300`,
                     animationClass,
                     statusClass[status],
                   )}
