@@ -58,6 +58,23 @@ const GameBoard: FC = () => {
           }));
         }, j * 300);
       });
+
+      const totalAnimationTime = letters.length * 300 + 600;
+      setTimeout(() => {
+        if (gameStatus === "lost") {
+          toast.error(
+            <span>
+              Oyun bitti! Doğru kelime:{" "}
+              <strong>{targetWord.toUpperCase()}</strong>
+            </span>,
+            { autoClose: 5000 },
+          );
+        } else if (gameStatus === "won") {
+          toast.success("Tebrikler! Kelimeyi doğru bildiniz!", {
+            autoClose: 5000,
+          });
+        }
+      }, totalAnimationTime);
     }
   }, [currentRow, gameStatus]);
 
