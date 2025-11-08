@@ -7,19 +7,19 @@ Guess the hidden Turkish word in 6 tries! Letters change color to show how close
 
 ---
 
-## 🎮 Features
+## Features
 
-- 🇹🇷 100% Turkish word list
-- 🎨 Smooth flip animations for each letter
-- 🌙 Light / dark theme support
-- 🧠 Daily word changes automatically at midnight
-- 🔄 Random but synchronized word selection (same word for all players each day)
-- 📱 Fully responsive layout
-- ⚡ Built with modern stack: React + Vite + Tailwind CSS
+- 100% Turkish word list
+- Smooth flip animations for each letter
+- Light / dark theme support
+- Daily word changes automatically at midnight
+- Random but synchronized word selection (same word for all players each day)
+- Fully responsive layout
+- Built with modern stack: React + Vite + Tailwind CSS
 
 ---
 
-## 🧩 How to Play
+## How to Play
 
 1. Guess the **5-letter Turkish word** within **6 attempts**.
 2. After each guess:
@@ -30,7 +30,7 @@ Guess the hidden Turkish word in 6 tries! Letters change color to show how close
 
 ---
 
-## 🚀 Getting Started
+## Getting Started
 
 ### 1. Clone the repo
 ```bash
