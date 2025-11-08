@@ -2,17 +2,17 @@ import type { FC } from "react";
 import { RiCloseCircleFill, RiExternalLinkLine } from "react-icons/ri";
 import { useAppDispatch, useAppSelector } from "../../hooks";
 import { modalUpdate } from "../../redux/reducers/ModalSlice.ts";
-import { toggleDarkMode } from "../../redux/reducers/SettingsSlice.ts";
+import { toggleTheme } from "../../redux/reducers/SettingsSlice.ts";
 
 const SettingsModal: FC = () => {
   const dispatch = useAppDispatch();
-  const { darkMode } = useAppSelector((state) => state.settings);
+  const { theme } = useAppSelector((state) => state.settings);
 
   return (
-    <div className="fixed top-0 left-0 bg-black w-full h-full flex flex-col items-center">
+    <div className="fixed top-0 left-0 bg-white dark:bg-black w-full h-full flex flex-col items-center">
       <div className="flex items-center p-4 w-full">
         <div className="flex-1" />
-        <div className="flex-1 text-center uppercase text-white font-bold">
+        <div className="flex-1 text-center uppercase text-zinc-800 dark:text-white font-bold">
           ayarlar
         </div>
         <button
@@ -22,15 +22,15 @@ const SettingsModal: FC = () => {
           <RiCloseCircleFill size={30} />
         </button>
       </div>
-      <div className="flex-1 text-white w-full md:max-w-md px-8 flex flex-col justify-between">
+      <div className="flex-1 text-zinc-800 dark:text-white w-full md:max-w-md px-8 flex flex-col justify-between">
         <div>
           <div className="py-4 border-b border-b-neutral-600 flex justify-between items-center">
             <p className="text-xl font-medium">Koyu Tema</p>
             <label className="inline-flex items-center cursor-pointer">
               <input
-                onChange={() => dispatch(toggleDarkMode())}
+                onChange={() => dispatch(toggleTheme())}
                 type="checkbox"
-                checked={darkMode}
+                checked={theme === "dark"}
                 className="sr-only peer"
               />
               <div
@@ -59,7 +59,7 @@ const SettingsModal: FC = () => {
           </div>
         </div>
         <div className="text-center text-sm text-stone-400 p-2 inline underline">
-          v1.0.0
+          v1.1.0
         </div>
       </div>
     </div>

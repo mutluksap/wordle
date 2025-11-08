@@ -33,7 +33,7 @@ const KeyBoard: FC = () => {
                 }}
                 key={key}
                 className={classNames(
-                  `uppercase  text-neutral-100 font-bold rounded  cursor-pointer
+                  `uppercase text-neutral-100 font-bold rounded cursor-pointer
                           flex items-center justify-center py-3 sm:py-4
                           flex-1 basis-0 transition select-none
 `,
@@ -45,7 +45,7 @@ const KeyBoard: FC = () => {
                       letterStatuses[key.toUpperCase()] === "present",
                     "bg-green-700":
                       letterStatuses[key.toUpperCase()] === "correct",
-                    "bg-zinc-500 hover:bg-zinc-600 active:bg-zinc-700":
+                    "bg-zinc-800 dark:bg-zinc-500 hover:bg-zinc-600 active:bg-zinc-700":
                       !letterStatuses[key.toUpperCase()],
                   },
                 )}

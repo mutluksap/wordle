@@ -1,21 +1,21 @@
 import { createSlice } from "@reduxjs/toolkit";
 
 type SettingsState = {
-  darkMode: boolean;
+  theme: string;
 };
 const initialState: SettingsState = {
-  darkMode: true,
+  theme: "dark",
 };
 
 export const SettingsSlice = createSlice({
   name: "settings",
   initialState,
   reducers: {
-    toggleDarkMode: (state) => {
-      state.darkMode = !state.darkMode;
+    toggleTheme: (state) => {
+      state.theme = state.theme === "dark" ? "light" : "dark";
     },
   },
 });
 
-export const { toggleDarkMode } = SettingsSlice.actions;
+export const { toggleTheme } = SettingsSlice.actions;
 export default SettingsSlice.reducer;

@@ -6,10 +6,10 @@ import { modalUpdate } from "../../redux/reducers/ModalSlice.ts";
 const InfoModal: FC = () => {
   const dispatch = useAppDispatch();
   return (
-    <div className="fixed top-0 left-0 bg-black w-full h-full">
+    <div className="fixed top-0 left-0 bg-white dark:bg-black w-full h-full">
       <div className="flex items-center p-4">
         <div className="flex-1" />
-        <div className="flex-1 text-center uppercase text-white font-bold whitespace-nowrap">
+        <div className="flex-1 text-center uppercase text-zinc-800 dark:text-white font-bold whitespace-nowrap">
           nasıl oynanır
         </div>
         <button
@@ -19,7 +19,7 @@ const InfoModal: FC = () => {
           <RiCloseCircleFill size={30} />
         </button>
       </div>
-      <div className="text-white max-w-sm mx-auto px-4">
+      <div className="text-zinc-800 dark:text-white max-w-sm mx-auto px-4">
         <p className="text-sm my-2">
           <b>WORDLE'i 6</b> denemede bulun.
         </p>

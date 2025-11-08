@@ -14,10 +14,10 @@ const Header: FC = () => {
       <div className="flex-[1_1_0] flex justify-start">
         <img className="w-8" src="./logo.png" alt="Logo" />
       </div>
-      <h1 className="uppercase text-stone-200 font-bold text-2xl text-center select-none">
+      <h1 className="uppercase text-zinc-800 dark:text-stone-200 font-bold text-2xl text-center select-none">
         wordle
       </h1>
-      <div className="flex-[1_1_0] flex justify-end gap-2 text-stone-300">
+      <div className="flex-[1_1_0] flex justify-end gap-2 text-zinc-800 dark:text-stone-300">
         <button
           onClick={() => dispatch(modalUpdate({ infoModal: true }))}
           className="cursor-pointer"

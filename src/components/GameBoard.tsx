@@ -16,7 +16,7 @@ const GameBoard: FC = () => {
     absent: "bg-gray-700 border-gray-700",
     present: "bg-yellow-600 border-yellow-600",
     correct: "bg-green-700 border-green-700",
-    unused: "border-zinc-500",
+    unused: "border-zinc-800 dark:border-zinc-500",
   };
 
   useEffect(() => {
@@ -56,7 +56,7 @@ const GameBoard: FC = () => {
                 <p
                   key={j}
                   className={classNames(
-                    `border-2 text-white w-14 h-14 md:w-16 md:h-16 flex items-center justify-center uppercase font-bold text-3xl select-none`,
+                    `border-2 text-zinc-800 dark:text-white w-14 h-14 md:w-16 md:h-16 flex items-center justify-center uppercase font-bold text-3xl select-none`,
                     animationClass,
                     statusClass[status],
                   )}
