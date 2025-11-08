@@ -6,7 +6,7 @@ import { modalUpdate } from "../../redux/reducers/ModalSlice.ts";
 const SettingsModal: FC = () => {
   const dispatch = useAppDispatch();
   return (
-    <div className="fixed top-0 left-0 bg-black w-full h-full">
+    <div className="fixed top-0 left-0 bg-black w-full h-full flex flex-col">
       <div className="flex items-center p-4">
         <div className="flex-1" />
         <div className="flex-1 text-center uppercase text-white font-bold">
@@ -19,7 +19,7 @@ const SettingsModal: FC = () => {
           <RiCloseCircleFill size={30} />
         </button>
       </div>
-      <div className="text-white max-w-sm mx-auto px-4 h-full flex flex-col">
+      <div className="flex-1 text-white max-w-md px-8 flex flex-col justify-between">
         <div>
           <div className="py-4 border-b border-b-neutral-600 flex justify-between items-center">
             <p className="text-xl font-medium">Koyu Tema</p>
@@ -40,7 +40,9 @@ const SettingsModal: FC = () => {
             </a>
           </div>
         </div>
-        <div className="text-center text-sm text-stone-400">v1.0.0</div>
+        <div className="text-center text-sm text-stone-400 p-2 inline underline">
+          v1.0.0
+        </div>
       </div>
     </div>
   );
