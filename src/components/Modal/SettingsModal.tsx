@@ -6,8 +6,8 @@ import { modalUpdate } from "../../redux/reducers/ModalSlice.ts";
 const SettingsModal: FC = () => {
   const dispatch = useAppDispatch();
   return (
-    <div className="fixed top-0 left-0 bg-black w-full h-full flex flex-col">
-      <div className="flex items-center p-4">
+    <div className="fixed top-0 left-0 bg-black w-full h-full flex flex-col items-center">
+      <div className="flex items-center p-4 w-full">
         <div className="flex-1" />
         <div className="flex-1 text-center uppercase text-white font-bold">
           ayarlar
@@ -19,13 +19,23 @@ const SettingsModal: FC = () => {
           <RiCloseCircleFill size={30} />
         </button>
       </div>
-      <div className="flex-1 text-white max-w-md px-8 flex flex-col justify-between">
+      <div className="flex-1 text-white w-full md:max-w-md px-8 flex flex-col justify-between">
         <div>
           <div className="py-4 border-b border-b-neutral-600 flex justify-between items-center">
             <p className="text-xl font-medium">Koyu Tema</p>
             <label className="inline-flex items-center cursor-pointer">
-              <input type="checkbox" value="" className="sr-only peer" />
-              <div className="relative w-11 h-6 bg-gray-200 rounded-full peer peer-focus:ring-4 peer-focus:ring-blue-300 dark:peer-focus:ring-blue-800 dark:bg-gray-700 peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-0.5 after:start-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all dark:border-gray-600 peer-checked:bg-blue-600 dark:peer-checked:bg-blue-600"></div>
+              <input type="checkbox" className="sr-only peer" />
+              <div
+                className="relative w-11 h-6 bg-gray-200 rounded-full
+  peer dark:bg-gray-700
+  peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full
+  peer-checked:after:border-white
+  after:content-[''] after:absolute after:top-0.5 after:start-[2px]
+  after:bg-white after:border-gray-300 after:border after:rounded-full
+  after:h-5 after:w-5 after:transition-all dark:border-gray-600
+  peer-checked:bg-green-700 dark:peer-checked:bg-green-700
+  focus:outline-none peer-focus:outline-none peer-focus:ring-0"
+              ></div>
             </label>
           </div>
           <div className="py-4 flex justify-between items-center">
