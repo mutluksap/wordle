@@ -59,7 +59,7 @@ const SettingsModal: FC = () => {
           </div>
         </div>
         <div className="text-center text-sm text-stone-400 p-2 inline underline">
-          v1.1.0
+          v1.1.1
         </div>
       </div>
     </div>

@@ -2,17 +2,18 @@ import { WORDS } from "./constants.ts";
 
 const getTodayString = () => new Date().toISOString().split("T")[0];
 
-const hashCode = (str: string) => {
-  let hash = 0;
-  for (let i = 0; i < str.length; i++) {
-    hash = (hash << 5) - hash + str.charCodeAt(i);
-    hash |= 0;
-  }
-  return Math.abs(hash);
-};
+function seededRandom(seed: number) {
+  return Math.sin(seed) * 10000 - Math.floor(Math.sin(seed) * 10000);
+}
 
-export const getDailyWord = () => {
+function getDateSeed() {
   const today = getTodayString();
-  const index = hashCode(today) % WORDS.length;
+  return parseInt(today.replace(/-/g, ""), 10);
+}
+
+export function getDailyWord() {
+  const seed = getDateSeed();
+  const rand = seededRandom(seed);
+  const index = Math.floor(rand * WORDS.length);
   return WORDS[index];
-};
+}
