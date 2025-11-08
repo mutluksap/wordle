@@ -14,7 +14,7 @@ const GameBoard: FC = () => {
   );
 
   const [revealedLetters, setRevealedLetters] = useState<
-    Record<number, boolean[]>
+    Record<number, number[]>
   >({});
 
   const statusClass = {
@@ -54,7 +54,7 @@ const GameBoard: FC = () => {
         setTimeout(() => {
           setRevealedLetters((prev) => ({
             ...prev,
-            [revealRow]: [...(prev[revealRow] || []), j],
+            [revealRow!]: [...(prev[revealRow!] || []), j],
           }));
         }, j * 300);
       });
