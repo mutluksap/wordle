@@ -45,7 +45,7 @@ const KeyBoard: FC = () => {
                       letterStatuses[key.toUpperCase()] === "present",
                     "bg-green-700":
                       letterStatuses[key.toUpperCase()] === "correct",
-                    "bg-zinc-800 dark:bg-zinc-500 hover:bg-zinc-600 active:bg-zinc-700":
+                    "bg-zinc-800 hover:bg-zinc-900 dark:bg-zinc-500 dark:hover:bg-zinc-600 active:bg-zinc-700":
                       !letterStatuses[key.toUpperCase()],
                   },
                 )}

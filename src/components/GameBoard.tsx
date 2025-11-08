@@ -13,9 +13,9 @@ const GameBoard: FC = () => {
   const { targetWord, currentRow } = useAppSelector((state) => state.word);
 
   const statusClass = {
-    absent: "bg-gray-700 border-gray-700",
-    present: "bg-yellow-600 border-yellow-600",
-    correct: "bg-green-700 border-green-700",
+    absent: "bg-gray-700 border-gray-700 text-white",
+    present: "bg-yellow-600 border-yellow-600 text-white",
+    correct: "bg-green-700 border-green-700 text-white",
     unused: "border-zinc-800 dark:border-zinc-500",
   };
 
@@ -56,7 +56,7 @@ const GameBoard: FC = () => {
                 <p
                   key={j}
                   className={classNames(
-                    `border-2 text-zinc-800 dark:text-white w-14 h-14 md:w-16 md:h-16 flex items-center justify-center uppercase font-bold text-3xl select-none`,
+                    `border-2 dark:text-white w-14 h-14 md:w-16 md:h-16 flex items-center justify-center uppercase font-bold text-3xl select-none`,
                     animationClass,
                     statusClass[status],
                   )}
