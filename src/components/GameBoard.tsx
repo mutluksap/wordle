@@ -6,7 +6,7 @@ import { resetErrors } from "../redux/reducers/WordSlice.ts";
 
 const GameBoard: FC = () => {
   const dispatch = useAppDispatch();
-  const { guessedWords, targetWord, currentRow } = useAppSelector(
+  const { guessedWords, gameStatus, targetWord, currentRow } = useAppSelector(
     (state) => state.word,
   );
   const { insufficientLetters, invalidWord } = useAppSelector(
@@ -36,21 +36,30 @@ const GameBoard: FC = () => {
   }, [insufficientLetters, invalidWord]);
 
   useEffect(() => {
+    let revealRow: number | null = null;
+
     if (currentRow > 0) {
-      const prevRow = currentRow - 1;
-      const letters = guessedWords[prevRow];
-      if (!letters.length) return;
+      revealRow = currentRow - 1;
+    }
+
+    if (gameStatus === "won" || gameStatus === "lost") {
+      revealRow = currentRow; // son satır
+    }
+
+    if (revealRow !== null) {
+      const letters = guessedWords[revealRow];
+      if (!letters?.length) return;
 
       letters.forEach((_, j) => {
         setTimeout(() => {
           setRevealedLetters((prev) => ({
             ...prev,
-            [prevRow]: [...(prev[prevRow] || []), j],
+            [revealRow]: [...(prev[revealRow] || []), j],
           }));
         }, j * 300);
       });
     }
-  }, [currentRow]);
+  }, [currentRow, gameStatus]);
 
   return (
     <main className="flex items-center justify-center flex-col">
