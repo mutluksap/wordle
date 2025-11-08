@@ -13,7 +13,8 @@ const GameBoard: FC = () => {
   const { targetWord, currentRow } = useAppSelector((state) => state.word);
 
   const statusClass = {
-    absent: "bg-gray-700 border-gray-700 text-white",
+    absent:
+      "bg-zinc-600 border-zinc-600 dark:bg-gray-700 dark:border-gray-700 text-white",
     present: "bg-yellow-600 border-yellow-600 text-white",
     correct: "bg-green-700 border-green-700 text-white",
     unused: "border-zinc-800 dark:border-zinc-500",

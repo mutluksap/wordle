@@ -39,7 +39,7 @@ const KeyBoard: FC = () => {
 `,
                   {
                     "flex-[2]": key === "enter" || key === "del",
-                    "bg-gray-700":
+                    "bg-zinc-600 dark:bg-gray-700":
                       letterStatuses[key.toUpperCase()] === "absent",
                     "bg-yellow-600":
                       letterStatuses[key.toUpperCase()] === "present",
