@@ -53,8 +53,8 @@ export const WordSlice = createSlice({
 
     submitGuess: (state) => {
       const row = state.currentRow;
-      const guess = state.guessedWords[row].join("").toUpperCase();
-      const target = state.targetWord.toUpperCase();
+      const guess = state.guessedWords[row].join("").toLocaleUpperCase("tr");
+      const target = state.targetWord.toLocaleUpperCase("tr");
 
       if (guess.length < 5) {
         state.errors.insufficientLetters = true;
@@ -67,7 +67,7 @@ export const WordSlice = createSlice({
       }
 
       guess.split("").forEach((letter, index) => {
-        const upperLetter = letter.toUpperCase();
+        const upperLetter = letter.toLocaleUpperCase("tr");
 
         if (!target.includes(upperLetter)) {
           state.letterStatuses[upperLetter] = "absent";
