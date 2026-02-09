@@ -23,9 +23,9 @@ Guess the hidden Turkish word in 6 tries! Letters change color to show how close
 
 1. Guess the **5-letter Turkish word** within **6 attempts**.
 2. After each guess:
-    - 🟩 **Green** → Letter is correct and in the right place
-    - 🟨 **Yellow** → Letter is in the word but wrong place
-    - ⬛ **Gray** → Letter is not in the word
+   - 🟩 **Green** → Letter is correct and in the right place
+   - 🟨 **Yellow** → Letter is in the word but wrong place
+   - ⬛ **Gray** → Letter is not in the word
 3. A new word appears every day at **00:00** (local time).
 
 ---
