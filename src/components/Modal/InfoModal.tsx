@@ -92,7 +92,7 @@ const InfoModal: FC = () => {
         <p className="my-2 text-sm pb-4 border-b border-b-neutral-600">
           <b>Z</b> harfi kelimede yok.
         </p>
-        <p className="text-sm font-bold">Her gün yeni bir WORDLE gelir!</p>
+        <p className="text-sm font-bold">Her saat yeni bir WORDLE gelir!</p>
       </div>
     </div>
   );
