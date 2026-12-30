@@ -65,7 +65,7 @@ const GameBoard: FC = () => {
           toast.error(
             <span>
               Oyun bitti! Doğru kelime:{" "}
-              <strong>{targetWord.toUpperCase()}</strong>
+              <strong>{targetWord.toLocaleUpperCase("tr")}</strong>
             </span>,
             { autoClose: 5000 },
           );
@@ -84,8 +84,8 @@ const GameBoard: FC = () => {
         {guessedWords.map((row, i) => (
           <div key={i} className="flex gap-1">
             {row.map((letter, j) => {
-              const target = targetWord.toUpperCase();
-              const upperLetter = letter.toUpperCase();
+              const target = targetWord.toLocaleUpperCase("tr");
+              const upperLetter = letter.toLocaleUpperCase("tr");
 
               let status: "correct" | "present" | "absent" | "unused" =
                 "unused";
