@@ -12,8 +12,8 @@ Guess the hidden Turkish word in 6 tries! Letters change color to show how close
 - 100% Turkish word list
 - Smooth flip animations for each letter
 - Light / dark theme support
-- Daily word changes automatically at midnight
-- Random but synchronized word selection (same word for all players each day)
+- Word changes automatically every hour
+- Random but synchronized word selection (same word each hour for all players in the same time zone)
 - Fully responsive layout
 - Built with modern stack: React + Vite + Tailwind CSS
 
@@ -26,7 +26,7 @@ Guess the hidden Turkish word in 6 tries! Letters change color to show how close
    - 🟩 **Green** → Letter is correct and in the right place
    - 🟨 **Yellow** → Letter is in the word but wrong place
    - ⬛ **Gray** → Letter is not in the word
-3. A new word appears every day at **00:00** (local time).
+3. A new word appears **every hour, on the hour** (local time).
 
 ---
 
